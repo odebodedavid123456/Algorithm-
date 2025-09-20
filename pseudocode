@@ -1,0 +1,27 @@
+INPUT sentence
+
+char_count = 0
+word_count = 0
+vowel_count = 0
+prev_char = ""
+
+FOR EACH character IN sentence
+  char_count = char_count + 1
+  
+  IF character IS VOWEL THEN
+    vowel_count = vowel_count + 1
+  
+  IF character IS SPACE AND prev_char IS NOT SPACE THEN
+    word_count = word_count + 1
+  
+  prev_char = character
+
+  IF character IS '.' THEN
+    BREAK
+
+IF word_count > 0 THEN
+  word_count = word_count + 1
+ELSE IF char_count > 1 THEN
+  word_count = 1
+
+OUTPUT char_count, word_count, vowel_count
